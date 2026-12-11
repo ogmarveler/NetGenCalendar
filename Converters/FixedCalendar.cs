@@ -8,8 +8,44 @@ namespace NetGenCalendar.Core.Converters
     /// Leap Day is placed after June 28 (near the June solstice).
     /// Year Day is placed after December 28.
     /// </summary>
+    /// <remarks>
+    /// Input labels default to Gregorian. Component overloads support 13th-month and other
+    /// labels that DateTime cannot represent. Gregorian and Julian inputs are never reversed.
+    /// </remarks>
     public static class FixedCalendar
     {
+        /// <summary>Converts a forward calendar label to a Fixed Calendar date. Time and DateTimeKind are ignored.</summary>
+        public static ConvertedCalendarDate ToFixed(DateTime date, CalendarType calendarType) =>
+            ToFixed(UnixCalendar.ToGregorianDate(date, calendarType, CalendarDirection.Forward));
+
+        /// <summary>Converts a forward calendar label to a Fixed Calendar date.</summary>
+        public static ConvertedCalendarDate ToFixed(CalendarDay day, CalendarMonth month, long year, CalendarType calendarType = CalendarType.Gregorian) =>
+            ToFixed(UnixCalendar.ToGregorianDate(day, month, year, calendarType, CalendarDirection.Forward));
+
+        /// <summary>Converts a forward calendar label to a counting-down Fixed date. Time and DateTimeKind are ignored.</summary>
+        public static ConvertedCalendarDate ToFixedDown(DateTime date, CalendarType calendarType) =>
+            ToFixedDown(UnixCalendar.ToGregorianDate(date, calendarType, CalendarDirection.Forward));
+
+        /// <summary>Converts a forward calendar label to a counting-down Fixed date.</summary>
+        public static ConvertedCalendarDate ToFixedDown(CalendarDay day, CalendarMonth month, long year, CalendarType calendarType = CalendarType.Gregorian) =>
+            ToFixedDown(UnixCalendar.ToGregorianDate(day, month, year, calendarType, CalendarDirection.Forward));
+
+        /// <summary>Converts a forward calendar label to Gregorian. Time and DateTimeKind are ignored.</summary>
+        public static DateTime ToGregorian(DateTime date, CalendarType calendarType = CalendarType.Gregorian) =>
+            UnixCalendar.ToGregorianDate(date, calendarType, CalendarDirection.Forward);
+
+        /// <summary>Converts a forward calendar label to Gregorian.</summary>
+        public static DateTime ToGregorian(CalendarDay day, CalendarMonth month, long year, CalendarType calendarType = CalendarType.Gregorian) =>
+            UnixCalendar.ToGregorianDate(day, month, year, calendarType, CalendarDirection.Forward);
+
+        /// <summary>Converts a counting-down calendar label to Gregorian. Time and DateTimeKind are ignored.</summary>
+        public static DateTime ToGregorianDown(DateTime date, CalendarType calendarType = CalendarType.Gregorian) =>
+            UnixCalendar.ToGregorianDate(date, calendarType, CalendarDirection.Reverse);
+
+        /// <summary>Converts a counting-down calendar label to Gregorian.</summary>
+        public static DateTime ToGregorianDown(CalendarDay day, CalendarMonth month, long year, CalendarType calendarType = CalendarType.Gregorian) =>
+            UnixCalendar.ToGregorianDate(day, month, year, calendarType, CalendarDirection.Reverse);
+
         /// <summary>
         /// Converts a Gregorian date to a Fixed Calendar date.
         /// </summary>
